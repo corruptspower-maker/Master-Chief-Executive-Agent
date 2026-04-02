@@ -1,0 +1,14 @@
+agent:
+  name: "Executive Agent"
+  version: "0.1.0"
+  max_concurrent_tasks: 3
+  heartbeat_interval_seconds: 30
+  task_timeout_seconds: 300
+  enable_self_improvement: false
+  graceful_degradation: true
+
+logging:
+  level: "INFO"
+  format: "{time} | {level} | {module} | {message}"
+  rotation: "10 MB"
+  retention: "30 days"

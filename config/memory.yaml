@@ -1,0 +1,23 @@
+conversation:
+  max_messages: 50
+
+episodic:
+  database_path: "data/episodic.db"
+  max_entries: 10000
+
+semantic:
+  collection_name: "executive_agent"
+  persist_directory: "data/chroma"
+  embedding_model: "sentence-transformers/all-MiniLM-L6-v2"
+
+procedural:
+  database_path: "data/procedural.db"
+  workflows_path: "data/workflows"
+
+user_profile:
+  path: "data/user_profile.json"
+
+compaction:
+  interval_hours: 1
+  decay_threshold_days: 30
+  importance_boost_threshold: 5
