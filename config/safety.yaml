@@ -1,0 +1,25 @@
+require_confirmation:
+  - email_send
+  - file_delete
+  - shell_execute
+  - browser_navigate_new_domain
+rate_limits:
+  email_send: {max: 5, period_hours: 1}
+  file_delete: {max: 3, period_hours: 1}
+  shell_execute: {max: 10, period_hours: 1}
+  escalation_total: {max: 30, period_hours: 24}
+forbidden_actions:
+  - system_file_modification
+  - registry_edit
+  - credential_storage_access
+  - safety_system_modification
+  - audit_log_modification
+sandbox:
+  python:
+    allowed_imports: [json, re, datetime, math, pathlib, csv]
+    max_execution_seconds: 30
+    max_memory_mb: 256
+  shell:
+    allowed_commands: [dir, type, findstr, echo, date, whoami, ping]
+    allowed_powershell: [Get-ChildItem, Get-Content, Get-Date, Get-Process]
+    max_execution_seconds: 10

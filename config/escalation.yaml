@@ -1,0 +1,15 @@
+triggers:
+  max_retries_before_escalate: 3
+  min_confidence_threshold: 0.4
+  max_step_timeout_seconds: 300
+  code_generation_line_threshold: 30
+routing:
+  code_generation: tier1_copilot
+  debugging: tier1_copilot
+  architecture: tier2_claude_code
+  complex_reasoning: tier2_claude_code
+  multi_file_refactor: tier2_claude_code
+  conversational_problem: tier3_cline
+  second_opinion: tier3_cline
+  default: tier1_copilot
+fallback_chain: [tier1_copilot, tier2_claude_code, tier3_cline]

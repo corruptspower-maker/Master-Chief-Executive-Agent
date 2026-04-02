@@ -1,0 +1,42 @@
+tools:
+  file_tool:
+    enabled: true
+    risk_level: "safe"
+    allowed_extensions: [".txt", ".md", ".json", ".yaml", ".yml", ".py", ".csv", ".log"]
+    max_file_size_mb: 10
+
+  web_search_tool:
+    enabled: true
+    risk_level: "safe"
+    max_results: 10
+
+  browser_tool:
+    enabled: true
+    risk_level: "moderate"
+    timeout_seconds: 30
+
+  shell_tool:
+    enabled: true
+    risk_level: "dangerous"
+    timeout_seconds: 10
+
+  python_tool:
+    enabled: true
+    risk_level: "moderate"
+    timeout_seconds: 30
+
+  email_tool:
+    enabled: false
+    risk_level: "dangerous"
+
+  calendar_tool:
+    enabled: false
+    risk_level: "moderate"
+
+  vision_tool:
+    enabled: true
+    risk_level: "safe"
+
+  rag_tool:
+    enabled: true
+    risk_level: "safe"

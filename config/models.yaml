@@ -1,0 +1,33 @@
+local:
+  primary:
+    name: "huihui-qwen3.5-9b-abliterated-ties-i1"
+    quantization: "Q4_K_S"
+    provider: "lmstudio"
+    endpoint: "http://localhost:1234/v1"
+    context_window: 32768
+    token_budget:
+      system_prompt: 8000
+      memory_context: 8000
+      conversation: 16000
+
+escalation:
+  tier1:
+    cline:
+      type: "vscode_extension"
+      access: "cli_api"
+      capabilities: ["code_generation", "debugging", "file_editing", "terminal"]
+    copilot:
+      type: "vscode_extension"
+      access: "gh_copilot_cli"
+      tier: "pro"
+      capabilities: ["code_suggestion", "explanation", "agent_mode"]
+  tier2:
+    claude_code:
+      type: "cli_tool"
+      command: "claude"
+      capabilities: ["architecture", "multi_file_refactor", "debugging", "testing"]
+  tier3:
+    provider: claude_code_cli
+    command: claude
+    task: open_vscode_cline
+    timeout_seconds: 600
