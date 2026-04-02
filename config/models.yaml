@@ -27,13 +27,7 @@ escalation:
       command: "claude"
       capabilities: ["architecture", "multi_file_refactor", "debugging", "testing"]
   tier3:
-    claude_browser:
-      type: "browser"
-      profile: "chrome-claude"
-      url: "https://claude.ai"
-      capabilities: ["reasoning", "architecture", "conversation"]
-    chatgpt_browser:
-      type: "browser"
-      profile: "chrome-chatgpt"
-      url: "https://chat.openai.com"
-      capabilities: ["reasoning", "second_opinion"]
+    provider: claude_code_cli
+    command: claude
+    task: open_vscode_cline
+    timeout_seconds: 600

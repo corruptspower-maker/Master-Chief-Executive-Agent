@@ -43,9 +43,9 @@ class StepStatus(StrEnum):
 class EscalationTier(StrEnum):
     """Available escalation tiers for complex task handling."""
 
-    TIER1_VSCODE = "tier1_vscode"
-    TIER2_CLAUDE_CODE = "tier2_claude"
-    TIER3_BROWSER = "tier3_browser"
+    TIER1_COPILOT = "tier1_copilot"
+    TIER2_CLAUDE_CODE = "tier2_claude_code"
+    TIER3_CLINE = "tier3_cline"
 
 
 class EscalationReason(StrEnum):
@@ -58,6 +58,7 @@ class EscalationReason(StrEnum):
     DEBUGGING = "debugging"
     ARCHITECTURE_NEEDED = "architecture_needed"
     REASONING_DEPTH = "reasoning_depth"
+    MISSING_MCP_TOOL = "missing_mcp_tool"
 
 
 class UserRequest(BaseModel):

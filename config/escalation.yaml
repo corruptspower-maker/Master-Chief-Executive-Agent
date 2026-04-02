@@ -4,12 +4,12 @@ triggers:
   max_step_timeout_seconds: 300
   code_generation_line_threshold: 30
 routing:
-  code_generation: tier1_vscode
-  debugging: tier1_vscode
+  code_generation: tier1_copilot
+  debugging: tier1_copilot
   architecture: tier2_claude_code
   complex_reasoning: tier2_claude_code
   multi_file_refactor: tier2_claude_code
-  conversational_problem: tier3_browser
-  second_opinion: tier3_browser
-  default: tier1_vscode
-fallback_chain: [tier1_vscode, tier2_claude_code, tier3_browser]
+  conversational_problem: tier3_cline
+  second_opinion: tier3_cline
+  default: tier1_copilot
+fallback_chain: [tier1_copilot, tier2_claude_code, tier3_cline]

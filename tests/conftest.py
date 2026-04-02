@@ -65,7 +65,7 @@ def sample_escalation_request(sample_plan_step: PlanStep) -> EscalationRequest:
     """Return a valid EscalationRequest."""
     return EscalationRequest(
         reason=EscalationReason.REPEATED_FAILURE,
-        tier=EscalationTier.TIER1_VSCODE,
+        tier=EscalationTier.TIER1_COPILOT,
         task_description="Generate a data pipeline",
         steps_attempted=[sample_plan_step],
         errors_encountered=["Tool timed out", "File not found"],

@@ -152,7 +152,7 @@ def test_escalation_request_roundtrip(task_description: str) -> None:
     """Serialise and deserialise EscalationRequest."""
     req = EscalationRequest(
         reason=EscalationReason.REPEATED_FAILURE,
-        tier=EscalationTier.TIER1_VSCODE,
+        tier=EscalationTier.TIER1_COPILOT,
         task_description=task_description,
         steps_attempted=[],
         errors_encountered=[],
@@ -188,8 +188,8 @@ def test_escalation_response_roundtrip(solution: str, confidence: float) -> None
     """Serialise and deserialise EscalationResponse."""
     resp = EscalationResponse(
         request_id="rid",
-        tier_used=EscalationTier.TIER3_BROWSER,
-        tool_used="browser",
+        tier_used=EscalationTier.TIER3_CLINE,
+        tool_used="cline",
         solution=solution,
         confidence=confidence,
     )
@@ -203,7 +203,7 @@ def test_escalation_response_confidence_bounds() -> None:
     with pytest.raises(ValidationError):
         EscalationResponse(
             request_id="x",
-            tier_used=EscalationTier.TIER1_VSCODE,
+            tier_used=EscalationTier.TIER1_COPILOT,
             tool_used="t",
             solution="s",
             confidence=2.0,
